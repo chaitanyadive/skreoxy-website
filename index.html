@@ -509,6 +509,86 @@
 .pm-x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--ink);font-size:28px;cursor:pointer}
 @media(max-width:900px){.ch-grid,.pm-card{grid-template-columns:1fr}.ch{min-height:480px}.p5{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr 1fr!important}.nt{grid-template-columns:1fr 1fr}.pm-ph{min-height:300px}.wa-float{bottom:84px}}
 @media(max-width:520px){.why-grid,.nt{grid-template-columns:1fr!important}}
+
+  .topper-strip { pointer-events:auto; display:flex; align-items:center; gap:16px; margin-top:30px; max-width:620px; padding:12px 18px 12px 12px; border:1px solid var(--b2); background:var(--glass); backdrop-filter:blur(12px); border-radius:18px; color:var(--ink); text-decoration:none; transition:border-color .3s, transform .3s; }
+  .topper-strip:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .topper-strip img { width:64px; height:64px; border-radius:14px; object-fit:cover; object-position:top; flex:none; }
+  .topper-strip .t { font-size:11px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; }
+  .topper-strip .n { font-size:19px; font-weight:600; margin-top:4px; }
+  .topper-strip .n span { font-size:13px; font-weight:400; color:var(--soft); }
+  .topper-strip .k { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font-size:12px; color:var(--mute); }
+  .topper-strip .k b { color:var(--ink); font-size:14px; }
+  @media (max-width:600px){ .topper-strip .n span{display:block;margin-top:2px} }
+
+/* v7: past five years cards */
+.p5{gap:22px}
+.p5c{border:none;background:var(--card);box-shadow:0 18px 40px -22px #0008;border-radius:24px}
+.p5c .ph,.p5c.med .ph{height:270px;isolation:isolate;background:radial-gradient(120% 90% at 50% 110%,#F6D98A 0%,#FBEFD0 45%,#FFFDF7 100%)}
+.p5c .ph .bigyr{position:absolute;inset:auto 0 -18px 0;text-align:center;font-family:'Fraunces',serif;font-weight:800;font-size:170px;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px #C9921F;opacity:.55;z-index:0;pointer-events:none;transition:transform .7s,opacity .5s}
+.p5c .ph .ring{position:absolute;width:190px;height:190px;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #C9921F88;z-index:0;transition:transform 1.2s}
+.p5c .ph img{position:relative;z-index:1;mix-blend-mode:multiply;transform:scale(1.08);transform-origin:50% 0;-webkit-mask-image:linear-gradient(#000 78%,transparent 100%);mask-image:linear-gradient(#000 78%,transparent 100%)}
+.p5c:hover .ph img{transform:scale(1.13)}
+.p5c:hover .ph .bigyr{transform:translateY(-10px);opacity:.85}
+.p5c:hover .ph .ring{transform:translate(-50%,-50%) rotate(90deg) scale(1.08)}
+.p5c .yr{z-index:2;top:12px;left:12px;background:#0F1B3D;color:#F5B841;box-shadow:0 4px 12px #0003}
+.p5c .bd{padding:16px 18px 20px;border-top:3px solid var(--accent)}
+.p5c .bd b{font-size:18px;margin-top:4px}
+@media(max-width:900px){.p5c .ph,.p5c.med .ph{height:230px}.p5c .ph .bigyr{font-size:130px}}
+
+/* v7: gallery as scattered prints */
+.gal{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 48px;margin-top:70px;padding:10px 10px 60px}
+.gal .pol{margin:0;background:#fff;padding:12px 12px 34px;border-radius:6px;box-shadow:0 22px 44px -18px #0007,0 2px 6px #0002;transform:translateY(var(--y)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.gal .pol:hover{transform:translateY(calc(var(--y) - 10px)) rotate(0deg) scale(1.04);box-shadow:0 34px 60px -20px #0009;z-index:2;position:relative}
+.gal .pol img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:none;border-radius:2px;margin:0}
+.gal .pol:nth-child(3n+2)::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:#F5B84199;border-radius:2px}
+.gal .pol{position:relative}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr;gap:34px 22px}.gal .pol{padding:7px 7px 20px;transform:translateY(calc(var(--y) / 3)) rotate(var(--r))}}
+@media(max-width:520px){.gal{grid-template-columns:1fr;gap:30px;padding:0 14px 30px}.gal .pol{transform:rotate(var(--r))}}
+
+/* v7: contact cards */
+.contact-row.cx{gap:22px;margin-top:90px;max-width:1180px;padding:0 20px}
+.contact-row.cx div{border:none;border-radius:0;padding:0}
+.contact-row.cx .cx-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:30px 28px 28px;background:linear-gradient(160deg,var(--tint,#ffffff08),transparent 60%),var(--card);display:flex;flex-direction:column;gap:10px;transition:transform .4s,border-color .4s,box-shadow .4s}
+.contact-row.cx .cx-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.18;transition:opacity .4s,transform .6s}
+.contact-row.cx .cx-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -30px #0008}
+.contact-row.cx .cx-card:hover::after{opacity:.35;transform:scale(1.2)}
+.cx-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#F5B841,#C9821F);color:#0F1B3D;box-shadow:0 10px 24px -8px #F5B84199;margin-bottom:6px}
+.cx-ic svg{width:26px;height:26px}
+.contact-row.cx .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0;border:none;padding:0}
+.contact-row.cx .cx-big{font-family:'Fraunces',serif;font-size:26px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.contact-row.cx .cx-addr{font-size:16px;line-height:1.55;color:var(--soft)}
+.contact-row.cx .cx-tag{font-size:13px;color:var(--mute);border:1px dashed var(--b2);border-radius:12px;padding:8px 12px;margin-top:auto}
+.contact-row.cx .cx-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+.contact-row.cx .cx-btn{font-size:14px;font-weight:600;padding:10px 16px;border-radius:30px;background:var(--accent);color:#111;line-height:1.2}
+.contact-row.cx .cx-btn:hover{color:#111;filter:brightness(1.08)}
+.contact-row.cx .cx-btn.ghost{background:none;border:1px solid var(--b3,var(--line));color:var(--ink)}
+.contact-row.cx .cx-btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){.contact-row.cx{grid-template-columns:1fr;margin-top:60px}}
+
+/* v7: admission popup */
+.adm{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px}
+.adm[hidden]{display:none}
+.adm-bg{position:absolute;inset:0;background:#03061299;backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.adm-box{position:relative;display:grid;grid-template-columns:240px 1fr;max-width:760px;width:100%;background:var(--card);border:1px solid var(--b2);border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -30px #000c;transform:translateY(30px) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.adm.on .adm-bg{opacity:1}.adm.on .adm-box{transform:none;opacity:1}
+.adm-side{position:relative;background:linear-gradient(160deg,#F5B841,#B97A0B)}
+.adm-side img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;mix-blend-mode:normal}
+.adm-badge{position:absolute;left:14px;bottom:14px;background:#0F1B3D;color:#F5B841;font-size:12px;font-weight:700;letter-spacing:.08em;padding:7px 12px;border-radius:20px;text-transform:uppercase}
+.adm-body{padding:34px 34px 26px}
+.adm-eye{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.adm-body h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin-top:10px;letter-spacing:-.02em}
+.adm-body p{color:var(--soft);margin-top:12px;font-size:16px;line-height:1.5}
+.adm-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.adm-pts li::before{content:"✦ ";color:var(--accent)}
+.adm-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.adm-acts .btn{padding:12px 18px;font-size:14px}
+.adm-later{margin-top:14px;background:none;border:none;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.adm-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--b2);background:var(--glass);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .3s,background .3s}
+.adm-x:hover{transform:rotate(90deg);background:var(--accent);color:#111}
+@media(max-width:640px){.adm-box{grid-template-columns:1fr;max-height:92vh;overflow:auto}.adm-side{height:170px}.adm-body{padding:22px 22px 18px}}
+body.adm-open .cursor-ring,body.adm-open .cursor{display:none}
+.adm, .adm *{cursor:auto}
+.adm a,.adm button{cursor:pointer}
 </style>
 </head>
 <body>
@@ -532,7 +612,7 @@
   <ul>
     <li><a href="#findus" data-mr="पत्ता">Find us</a></li><li><a href="#toppers" data-mr="टॉपर्स">Toppers</a></li><li><a href="saleem.html" data-mr="सलीम सर">Saleem Sir</a></li>
     <li><a href="#courses" data-mr="कोर्सेस">Courses</a></li><li><a href="#results" data-mr="निकाल">Results</a></li>
-    <li><a href="#faculty" data-mr="शिक्षक">Faculty</a></li><li><a href="#moments" data-mr="गॅलरी">Gallery</a></li><li><a href="#enquire" data-mr="प्रवेश">Admissions</a></li><li><a href="#contact" data-mr="संपर्क">Contact</a></li>
+    <li><a href="#moments" data-mr="गॅलरी">Gallery</a></li><li><a href="#enquire" data-mr="प्रवेश">Admissions</a></li><li><a href="#contact" data-mr="संपर्क">Contact</a></li>
   </ul>
   <div class="right">
     <button class="theme-tg" id="themeTg" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
@@ -563,16 +643,18 @@
       <a class="btn hover-big" href="#enquire" data-mr="मोफत डेमो क्लास">Book a free demo</a>
       <a class="btn hover-big" href="tel:+917020937427" data-mr="कॉल 70209 37427">Call 70209 37427</a>
     </div>
+    <a class="topper-strip fade hover-big" href="#champs" aria-label="See Yash Tomar's result">
+      <img src="img/yash_cut.jpg" alt="Yash Tomar"/>
+      <div class="ts-txt">
+        <div class="t">1st District Topper · JEE Advanced 2026</div>
+        <div class="n">Yash Tomar <span>· IIT Roorkee · Taught by Saleem Sir</span></div>
+        <div class="k"><span><b>743</b> GEN-EWS rank</span><span><b>6270</b> CRL rank</span><span><b>98.73</b> JEE Main %ile</span></div>
+      </div>
+    </a>
   </div>
   <div class="hero-portrait fade">
     <a href="saleem.html" aria-label="Read Saleem Sir's full profile"><img src="img/saleem.jpg" alt="Mr. Saleem Khan, Founder of SK REOXY, Physics" fetchpriority="high" /></a>
     <div class="hp-tag"><b>Saleem Sir</b><span>Founder · Physics · IIT Dhanbad</span></div>
-    <div class="topper-float">
-      <div class="t">1st District Topper · JEE Advanced 2026</div>
-      <div class="n">Yash Tomar</div>
-      <div class="c">IIT Roorkee · Taught by Saleem Sir</div>
-      <div class="k"><span><b>743</b>GEN-EWS rank</span><span><b>6270</b>CRL rank</span><span><b>98.73</b>JEE Main %ile</span></div>
-    </div>
   </div>
   <div class="scroll-hint">SCROLL ↓</div>
 </section>
@@ -606,19 +688,7 @@
   <div class="row" id="hallA"></div><div class="row r2" id="hallB"></div>
 </section>
 
-<!-- NEW TEAM -->
-<section class="newteam" id="newteam"><div class="wrap">
-  <div class="eyebrow">From 2027 · A new chapter</div>
-  <h2>Saleem Sir, now with a <span class="serif accent">new, experienced team.</span></h2>
-  <p class="nt-lead">Every topper on this page learned Physics from Saleem Sir. From 2027, he brings a hand-picked faculty for every subject, so each one gets the same care his Physics classes are known for.</p>
-  <div class="nt">
-    <div class="ntc lead"><div class="sub">Founder · Physics</div><h3>Saleem Sir</h3><p>IIT Dhanbad alumnus · 19 years of teaching</p></div>
-    <div class="ntc"><div class="sub">Chemistry</div><h3>Rahul Jha Sir</h3><p>[Qualification · experience]</p></div>
-    <div class="ntc"><div class="sub">Mathematics</div><h3>Raman Sir</h3><p>[Qualification · experience]</p></div>
-    <div class="ntc"><div class="sub">Biology</div><h3>[Faculty name]</h3><p>[Qualification · experience]</p></div>
-  </div>
-  <div class="nt-ribbon">[Draft: "First time in Chandrapur: …" Saleem Sir to confirm what is a first before this goes live.]</div>
-</div></section>
+
 
 <div class="marquee"><div class="track" id="marquee"></div></div>
 
@@ -636,13 +706,13 @@
         <li><b data-mr="फोन">Phone</b><span><a href="tel:+917020937427">+91 70209 37427</a> · <a href="tel:+918830990941">+91 88309 90941</a></span></li>
       </ul>
       <div class="row">
-        <a class="btn fill hover-big" href="https://www.google.com/maps/search/?api=1&query=GK%20Complex%20Near%20S.T.%20Workshop%20Chowk%20Tukum%20Chandrapur" target="_blank" rel="noopener" data-mr="दिशा पहा →">Get directions →</a>
+        <a class="btn fill hover-big" href="https://www.google.com/maps/search/?api=1&query=19.9830866%2C79.2999977" target="_blank" rel="noopener" data-mr="दिशा पहा →">Get directions →</a>
         <a class="btn hover-big waLink" href="#" target="_blank" rel="noopener">WhatsApp Saleem Sir</a>
       </div>
     </div>
   </div>
-<div class="mapbox"><iframe loading="lazy" title="Map to SK REOXY" src="https://www.google.com/maps?q=SK%20REOXY%2C%20Above%20Canara%20Bank%2C%20GK%20Complex%2C%20S.T.%20Workshop%20Chowk%2C%20Tukum%2C%20Chandrapur%20442401&output=embed"></iframe></div>
-  <a class="btn fill hover-big" style="margin-top:16px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=SK%20REOXY%2C%20Above%20Canara%20Bank%2C%20GK%20Complex%2C%20S.T.%20Workshop%20Chowk%2C%20Tukum%2C%20Chandrapur%20442401">Get directions →</a>
+<div class="mapbox"><iframe loading="lazy" title="Map to SK REOXY" src="https://maps.google.com/maps?q=19.9830866,79.2999977&z=17&output=embed"></iframe></div>
+  <a class="btn fill hover-big" style="margin-top:16px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=19.9830866%2C79.2999977">Get directions →</a>
 </div></section>
 
 <!-- DISTRICT TOPPERS -->
@@ -658,7 +728,7 @@
 <!-- IITs -->
 <section id="iits"><div class="wrap">
   <div class="eyebrow">We are IITians</div>
-  <h2>From Tukum to <span class="serif accent">9 IITs</span></h2>
+  <h2>From SK REOXY to <span class="serif accent">9 IITs</span></h2>
   <div class="iit-grid" id="iitGrid"></div>
 </div></section>
 
@@ -732,13 +802,13 @@
   <div class="courses-grid" id="courses-grid"></div>
 </div></section>
 
-<div class="slogan-band"><p>From Tukum to the <span class="serif accent">IITs</span>. Dream. Discipline. <span class="serif">Distinction.</span></p><small>सपने होंगे सच</small></div>
+<div class="slogan-band"><p>From SK REOXY to the <span class="serif accent">IITs</span>. Dream. Discipline. <span class="serif">Distinction.</span></p><small>सपने होंगे सच</small></div>
 
 <!-- RESULTS -->
 <section id="results"><div class="wrap">
   <div class="eyebrow">Results</div>
   <h2>Every name is <span class="serif accent">a story</span></h2>
-  <p class="res-count">REOXY students from 2010 to 2026, taught by a team of faculty with Saleem Sir as founder and Physics teacher.</p>
+  <p class="res-count">SK REOXY students from 2010 to 2026, with Saleem Sir as founder and Physics teacher.</p>
   <div class="res-search"><input id="resQ" type="search" placeholder="Search a student, college or year (e.g. Roorkee, 2019)" aria-label="Search results" /></div>
   <div class="tabs" id="tabs"></div>
   <div class="filters" id="filters"></div>
@@ -746,12 +816,7 @@
   <div class="res-grid" id="resGrid"></div>
 </div></section>
 
-<!-- FACULTY -->
-<section id="faculty"><div class="wrap">
-  <div class="eyebrow">Faculty</div>
-  <h2>Taught by <span class="serif">specialists</span></h2>
-  <div class="fac-list" id="facList"></div>
-</div></section>
+
 
 
 <!-- MOMENTS OF ACHIEVEMENT -->
@@ -778,8 +843,8 @@
   <h2 data-mr="मोफत <span class=&quot;serif accent&quot;>डेमो क्लास</span> बुक करा">Book a free <span class="serif accent">demo class</span></h2>
   <div class="form-grid">
     <div class="side reveal">
-      <p data-mr="विद्यार्थ्याचे लक्ष्य सांगा. सलीम सरांची टीम योग्य बॅच, वेळ आणि फी सांगण्यासाठी तुम्हाला कॉल करेल.">Tell us the student's goal. Saleem Sir's team will call you back with a demo class slot, the right batch, timings and fees.</p>
-      <ul><li>Sit in a class taught by Saleem Sir</li><li>Free, no obligation</li><li>Meet the faculty and see the classrooms</li><li>Guidance for JEE, NEET, MHT-CET and Boards</li></ul>
+      <p data-mr="विद्यार्थ्याचे लक्ष्य सांगा. योग्य बॅच, वेळ आणि फी सांगण्यासाठी आम्ही तुम्हाला कॉल करू.">Tell us the student's goal. We'll call you back with a demo class slot, the right batch, timings and fees.</p>
+      <ul><li>Sit in a class taught by Saleem Sir</li><li>Free, no obligation</li><li>Meet Saleem Sir and see the classrooms</li><li>Guidance for JEE, NEET, MHT-CET and Boards</li></ul>
     </div>
     <form class="cb reveal" id="cbForm" novalidate>
       <div class="two">
@@ -826,15 +891,52 @@
   <div class="hindi">हमारे सपने हुए सच — अब आपकी बारी है।</div>
   <h2>Your turn <span class="serif accent">next</span></h2>
   <a class="magnet hover-big waLink" href="#" target="_blank" rel="noopener">Book free<br/>counselling</a>
-  <div class="contact-row">
-    <div class="reveal"><div class="k">Call</div><a href="tel:+917020937427">+91 70209 37427</a><br/><a href="tel:+918830990941">+91 88309 90941</a></div>
-    <div class="reveal"><div class="k">Visit</div><p>1st Floor, Above Canara Bank (Tukum Branch), GK Complex, Near S.T. Workshop Chowk, Tukum, Chandrapur</p></div>
-    <div class="reveal"><div class="k">Directions</div><a href="https://www.google.com/maps/search/?api=1&query=GK%20Complex%20Near%20S.T.%20Workshop%20Chowk%20Tukum%20Chandrapur" target="_blank" rel="noopener">Open in Google Maps →</a></div>
+  <div class="contact-row cx">
+    <div class="cx-card">
+      <span class="cx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <div class="k" data-mr="कॉल करा">Call us</div>
+      <a class="cx-big" href="tel:+917020937427">+91 70209 37427</a>
+      <a class="cx-big" href="tel:+918830990941">+91 88309 90941</a>
+      <div class="cx-acts"><a class="cx-btn" href="tel:+917020937427" data-mr="आता कॉल करा">Call now</a><a class="cx-btn ghost waLink" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="cx-card">
+      <span class="cx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <div class="k" data-mr="भेट द्या">Visit us</div>
+      <p class="cx-addr" data-mr="पहिला मजला, कॅनरा बँकेच्या वर (तुकूम शाखा), GK कॉम्प्लेक्स, एस.टी. वर्कशॉप चौकाजवळ, तुकूम, चंद्रपूर ४४२४०१">1st Floor, Above Canara Bank (Tukum Branch), GK Complex, Near S.T. Workshop Chowk, Tukum, Chandrapur 442401</p>
+      <div class="cx-tag" data-mr="🏦 कॅनरा बँकेच्या वरचा बोर्ड पहा">🏦 Look for the board above Canara Bank</div>
+    </div>
+    <div class="cx-card cx-map">
+      <span class="cx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span>
+      <div class="k" data-mr="दिशा">Directions</div>
+      <p class="cx-addr" data-mr="एस.टी. वर्कशॉप चौकापासून काही पावलांवर.">A few steps from S.T. Workshop Chowk, Tukum.</p>
+      <div class="cx-acts"><a class="cx-btn" href="https://www.google.com/maps/dir/?api=1&destination=19.9830866%2C79.2999977" target="_blank" rel="noopener" data-mr="दिशा मिळवा →">Get directions →</a><a class="cx-btn ghost" href="https://www.google.com/maps/search/?api=1&query=19.9830866%2C79.2999977" target="_blank" rel="noopener" data-mr="नकाशा">Open map</a></div>
+    </div>
   </div>
 </section>
 
 <footer><span>© 2026 SK REOXY by Saleem Sir · GK Complex, Tukum, Chandrapur</span><span>IIT-JEE · NEET · MHT-CET · BITSAT · XI–XII Boards</span></footer>
 
+
+<!-- v7: admission popup -->
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-labelledby="admT" hidden>
+  <div class="adm-bg" data-close></div>
+  <div class="adm-box">
+    <button class="adm-x" type="button" aria-label="Close" data-close>&times;</button>
+    <div class="adm-side"><img src="img/saleem.jpg" alt="Saleem Sir" /><span class="adm-badge" data-mr="प्रवेश सुरू">Admissions open</span></div>
+    <div class="adm-body">
+      <div class="adm-eye" data-mr="नवीन बॅच २०२७ पासून">New batches from 2027</div>
+      <h3 id="admT" data-mr="मोफत <span class=&quot;serif accent&quot;>डेमो क्लास</span> बुक करा">Book a free <span class="serif accent">demo class</span></h3>
+      <p data-mr="IIT-JEE, NEET, MHT-CET आणि XI–XII बोर्ड. सलीम सरांच्या वर्गात बसा, मग ठरवा.">IIT-JEE, NEET, MHT-CET and XI–XII Boards. Sit in Saleem Sir's class, then decide.</p>
+      <ul class="adm-pts"><li data-mr="मोफत, कोणतेही बंधन नाही">Free, no obligation</li><li data-mr="स्वतः सलीम सर फिजिक्स शिकवतात">Physics taught by Saleem Sir himself</li><li data-mr="जिल्हा टॉपर्स २०११ पासून">District toppers since 2011</li></ul>
+      <div class="adm-acts">
+        <a class="btn fill" href="#enquire" data-close data-mr="डेमो बुक करा →">Book free demo →</a>
+        <a class="btn waLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="tel:+917020937427" data-mr="कॉल करा">Call</a>
+      </div>
+      <button class="adm-later" type="button" data-close data-mr="नंतर पाहू">Maybe later</button>
+    </div>
+  </div>
+</div>
 <div class="mbar"><a class="c" href="tel:+917020937427" data-mr="कॉल">Call</a><a class="w waLink" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="d" href="#enquire" data-mr="मोफत डेमो">Free demo</a></div>
 <a class="wa waLink" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
@@ -2551,13 +2653,6 @@ const RES_ORDER = ["2026", "2025", "2024", "2023", "2022", "2021", "2019", "2018
 const DISTRICT = [{"yr": 2026, "list": [{"name": "Yash Tomar", "exam": "JEE Advanced", "col": "IIT Roorkee", "ph": "s318", "chips": ["GEN-EWS rank 743", "CRL rank 6270", "JEE Main 98.7266 %ile"]}]}, {"yr": 2025, "list": [{"name": "Adarsh Telang", "exam": "JEE Advanced", "col": "IIT Madras", "ph": "s357", "chips": []}, {"name": "Trisha Hokam", "exam": "NEET", "neet": 1, "col": "GMC Nagpur", "ph": "s338", "chips": ["12th State Board 94.33% · 1st District"]}]}, {"yr": 2024, "list": [{"name": "Madhur Dingalwar", "exam": "JEE Advanced", "col": "IIT (BHU) Varanasi", "ph": "s405", "chips": []}, {"name": "Aditi Sabnis", "exam": "NEET", "neet": 1, "col": "IGMC Nagpur", "ph": "s403", "chips": []}]}, {"yr": 2022, "list": [{"name": "Chinmay Tripurwar", "exam": "JEE Advanced", "col": "IIT Bombay", "ph": "p10_20", "chips": []}]}, {"yr": 2021, "list": [{"name": "Sumit Gupta", "exam": "JEE Advanced", "col": "IIT Dhanbad", "ph": "p10_00", "chips": ["12th State Board 96.17% · 1st District"]}]}, {"yr": 2018, "old": 1, "list": [{"name": "Sahil Sheikh", "exam": "JEE Advanced", "col": "IIT Kharagpur", "ph": "p9_27", "chips": []}]}, {"yr": 2017, "old": 1, "list": [{"name": "Adarsh Bujade", "exam": "JEE Advanced", "col": "IIT Hyderabad", "ph": "p9_21", "chips": []}, {"name": "Divya Paliwal", "exam": "12th State Board", "col": "94.00%", "ph": "p12_07", "chips": []}, {"name": "Janhavi Buldeo", "exam": "12th CBSE", "col": "94.00%", "ph": "p12_08", "chips": []}]}, {"yr": 2016, "old": 1, "list": [{"name": "Ritul Mondal", "exam": "12th CBSE", "col": "94.60%", "ph": "p12_02", "chips": []}, {"name": "Dhanshree Nikhate", "exam": "12th State Board", "col": "94.30%", "ph": "p12_06", "chips": []}]}, {"yr": 2015, "old": 1, "list": [{"name": "Chakit Chawda", "exam": "JEE Advanced", "col": "IIT Kharagpur", "ph": "p9_18", "chips": []}, {"name": "Tanay Tirpude", "exam": "12th State Board", "col": "94.46%", "ph": "p12_01", "chips": []}, {"name": "Aachanl Chug", "exam": "12th CBSE", "col": "94.60%", "ph": "p12_03", "chips": []}]}, {"yr": 2014, "old": 1, "list": [{"name": "Tanul Chiwande", "exam": "JEE Advanced", "col": "IIT Bombay", "ph": "p9_12", "chips": []}, {"name": "Snehal Katkar", "exam": "12th CBSE", "rank": "2nd", "col": "92.00%", "ph": "p12_05", "chips": []}]}, {"yr": 2013, "old": 1, "list": [{"name": "Amit Waghmare", "exam": "JEE Advanced", "col": "IIT Bombay", "ph": "p9_09", "chips": []}, {"name": "Shino Shibu", "exam": "12th CBSE", "col": "91.20%", "ph": "p12_04", "chips": []}, {"name": "Pranali Atkari", "exam": "12th CBSE", "rank": "2nd", "col": "93.40%", "ph": "p12_10", "chips": []}, {"name": "Prajakta Nikam", "exam": "12th State Board", "rank": "2nd", "col": "92.00%", "ph": "p12_11", "chips": []}]}, {"yr": 2012, "old": 1, "list": [{"name": "Kasturi Bramhane", "exam": "JEE Advanced", "col": "IIT Dhanbad", "ph": "p9_06", "chips": []}]}, {"yr": 2011, "old": 1, "list": [{"name": "Tanmay Waghmare", "exam": "JEE Advanced", "col": "IIT Madras", "ph": "p9_03", "chips": []}]}];
 const GALLERY = ["g14_928","g14_926","g14_934","g14_932","g14_930","g14_936","g15_947","g15_951","g15_950","g15_953","g15_949","g15_967","g15_959","g15_963","g15_961","g15_965"];
 
-const FACULTY = [
-  { name:"Saleem Khan",  sub:"Director · Physics", info:"IIT Dhanbad · 19 years" },
-  { name:"Rahul Jha",    sub:"Chemistry",          info:"B.Tech, IIT BHU · 15+ years · ex-Career Point Kota, FIITJEE Indore" },
-  { name:"Pathan Sir",   sub:"Biology (HOD)",      info:"M.Sc. Biotechnology, M.Phil. (Univ. of Pune), SET · 15+ years" },
-  { name:"Raman Sir", sub:"Mathematics",     info:"[Qualification · experience]" },
-];
-
 const TICKER = [
   "1st District Topper · JEE Advanced 2026 · Yash Tomar, IIT Roorkee",
   "MHT-CET 2026 · 99.9135 %ile · David Gawande",
@@ -2565,7 +2660,7 @@ const TICKER = [
   "NEET district toppers 2024 & 2025",
   "Students at 9 IITs",
   "Concepts first. Ranks follow.",
-  "From Tukum to the IITs",
+  "From SK REOXY to the IITs",
   "Where Chandrapur's toppers are made",
   "Dream. Discipline. Distinction.",
   "Results since 2010",
@@ -2592,11 +2687,10 @@ const TESTIMONIALS = [  // add real reviews here later (section removed until th
 const FAQS = [
   ["Who runs SK REOXY?", "SK REOXY is Saleem Sir's academy. Mr. Saleem Khan (IIT Dhanbad, 19 years) is the founder and teaches Physics himself. Classes run only at GK Complex, 1st Floor, Above Canara Bank, Tukum, Chandrapur."],
   ["Which exams does SK REOXY prepare students for?", "IIT-JEE (Main + Advanced), NEET (UG), MHT-CET, BITSAT and XI–XII Boards."],
-  ["Who teaches at SK REOXY?", "The institute is led by its founder, Mr. Saleem Khan (IIT Dhanbad, 19 years), who teaches Physics himself. Chemistry is taught by Rahul Jha (B.Tech, IIT BHU, 15+ years) Biology by Pathan Sir (HOD, 15+ years) and Mathematics by Raman Sir."],
   ["What are SK REOXY's recent results?", "Yash Tomar was Chandrapur's 1st district topper in JEE Advanced 2026 (IIT Roorkee). David Gawande scored 99.9135 %ile in MHT-CET 2026 (IIT Varanasi). Our students study at 9 IITs."],
   ["Where is the institute?", "1st Floor, Above Canara Bank (Tukum Branch), Beside Dr. Barapatre, GK Complex, Near S.T. Workshop Chowk, Tukum, Chandrapur."],
   ["What are the fees and batch timings?", "[Fees and batch timings to be added.] Call +91 70209 37427 or book a free counselling session for current details."],
-  ["How do I enrol?", "Fill in the call-back form, WhatsApp or call +91 70209 37427, or call +91 88309 90941. You can also visit the institute to meet the faculty."],
+  ["How do I enrol?", "Fill in the call-back form, WhatsApp or call +91 70209 37427, or call +91 88309 90941. You can also visit the institute and meet Saleem Sir."],
 ];
 /* =============================================================== */
 
@@ -2640,14 +2734,13 @@ filters.innerHTML = Object.keys(FILTERS).map(f => `<button class="flt" data-f="$
 filters.querySelectorAll("button").forEach(b => b.onclick = () => { curF = b.dataset.f; render(); });
 render();
 
-document.getElementById("facList").innerHTML = FACULTY.map((f, i) =>
-  `<div class="member reveal hover-big"><span class="n">0${i + 1}</span><span>${f.name}</span><span class="s">${f.sub}</span><span class="r">${f.info}</span></div>`).join("");
+
 
 
 document.getElementById("iitGrid").innerHTML = IITS.map(i => `<span class="iit reveal hover-big">${i}</span>`).join("") +
   OTHERS.map(i => `<span class="iit nit reveal">${i}</span>`).join("");
 document.getElementById("whyGrid").innerHTML = WHY.map((w, i) => `<div class="why reveal"><div class="num">${String(i + 1).padStart(2, "0")}</div><h3>${w.t}</h3><p>${w.d}</p></div>`).join("");
-document.getElementById("gal").innerHTML = GALLERY.map(g => `<img class="reveal" src="img/${g}.jpg" alt="Students at a REOXY celebration" loading="lazy" />`).join("");
+document.getElementById("gal").innerHTML = GALLERY.map((g, i) => `<figure class="pol" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i % 6]}deg;--y:${[0,34,12,46,6,28][i % 6]}px"><img src="img/${g}.jpg" alt="Students at an SK REOXY celebration" loading="lazy" /></figure>`).join("");
 document.getElementById("faqList").innerHTML = FAQS.map(f => `<details class="reveal"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
 /* light / dark switch */
@@ -2698,7 +2791,45 @@ function applyLang() {
   document.getElementById("langTg").textContent = LANG === "mr" ? "English" : "मराठी";
   const q = document.getElementById("resQ"); if (q) q.placeholder = T("Search a student, college or year (e.g. Roorkee, 2019)", "विद्यार्थी, कॉलेज किंवा वर्ष शोधा (उदा. Roorkee, 2019)");
   if (window.drawQuiz) drawQuiz();
+  trStatement(); trAll(document.body);
 }
+
+/* ---- v7: full-page Marathi ---- */
+const MR = {"Concepts first. Ranks follow.": "आधी संकल्पना. रँक आपोआप येतात.", "Skip intro": "इंट्रो वगळा", "Chandrapur · Since 2010": "चंद्रपूर · २०१० पासून", "SK REOXY by Saleem Sir": "सलीम सरांची SK REOXY", "Admissions open · New batches begin 2027": "प्रवेश सुरू · नवीन बॅच २०२७ पासून", "GK Complex, Tukum, Chandrapur": "GK कॉम्प्लेक्स, तुकूम, चंद्रपूर", "by": "द्वारे", "Find us": "पत्ता", "Toppers": "टॉपर्स", "Courses": "कोर्सेस", "Results": "निकाल", "Gallery": "गॅलरी", "Admissions": "प्रवेश", "Contact": "संपर्क", "Free demo class": "मोफत डेमो क्लास", "Saleem Sir's Academy ·": "सलीम सरांची अकॅडमी ·", "Founder & Physics teacher": "संस्थापक आणि फिजिक्स शिक्षक", "Taught by Saleem Sir": "सलीम सरांचे विद्यार्थी", "himself.": "स्वतः शिकवतात.", "IIT Dhanbad alumnus, 19 years of teaching. Classroom coaching for": "IIT धनबादचे माजी विद्यार्थी, १९ वर्षांचा अनुभव. यांसाठी क्लासरूम कोचिंग:", "and": "आणि", "XI–XII Boards": "XI–XII बोर्ड", "at GK Complex, Tukum, Chandrapur.": "GK कॉम्प्लेक्स, तुकूम, चंद्रपूर येथे.", "1st": "प्रथम", "District · JEE Adv 2026": "जिल्हा · JEE Adv २०२६", "%ile · MHT-CET 2026": "पर्सेंटाइल · MHT-CET २०२६", "Results since": "निकाल, वर्ष", "Find your batch →": "तुमची बॅच शोधा →", "Book a free demo": "मोफत डेमो बुक करा", "Call 70209 37427": "कॉल 70209 37427", "1st District Topper · JEE Advanced 2026": "जिल्ह्यात प्रथम · JEE Advanced २०२६", "· IIT Roorkee · Taught by Saleem Sir": "· IIT रुडकी · सलीम सरांचा विद्यार्थी", "Founder · Physics · IIT Dhanbad": "संस्थापक · फिजिक्स · IIT धनबाद", "SCROLL ↓": "खाली स्क्रोल करा ↓", "Result 2026 · Taught by Saleem Sir": "निकाल २०२६ · सलीम सरांचे विद्यार्थी", "Chandrapur's 2026": "चंद्रपूरचे २०२६ चे", "District Toppers": "जिल्हा टॉपर्स", "View profile →": "प्रोफाइल पहा →", "Five years.": "पाच वर्षे.", "Toppers every year.": "दर वर्षी टॉपर्स.", "See all results since 2010 →": "२०१० पासूनचे सर्व निकाल पहा →", "Every year, a": "दर वर्षी, एक", "district topper.": "जिल्हा टॉपर.", "JEE Advanced district toppers 2024, 2025, 2026": "JEE Advanced जिल्हा टॉपर्स २०२४, २०२५, २०२६", "NEET district toppers 2024 & 2025": "NEET जिल्हा टॉपर्स २०२४ आणि २०२५", "Students at 9 IITs": "९ IITs मध्ये विद्यार्थी", "From SK REOXY to the IITs": "SK REOXY पासून IITs पर्यंत", "Where Chandrapur's toppers are made": "जिथे चंद्रपूरचे टॉपर्स घडतात", "Dream. Discipline. Distinction.": "स्वप्न. शिस्त. यश.", "Results since 2010": "२०१० पासून निकाल", "Which REOXY is this?": "कोणती REOXY?", "SK REOXY is": "SK REOXY ही", "Saleem Sir's": "सलीम सरांची", "academy": "अकॅडमी आहे", "Get directions →": "दिशा पहा →", "WhatsApp Saleem Sir": "सलीम सरांना WhatsApp करा", "1st District Toppers": "जिल्ह्यात प्रथम आलेले टॉपर्स", "Where Chandrapur's": "जिथे चंद्रपूरचे", "toppers": "टॉपर्स", "are made": "घडतात", "District toppers in JEE Advanced, NEET and the 12th Boards, year by year.": "JEE Advanced, NEET आणि १२वी बोर्डातील जिल्हा टॉपर्स, वर्षानुसार.", "Show earlier toppers (2011–2018) ↓": "आधीचे टॉपर्स पहा (२०११–२०१८) ↓", "Hide earlier toppers ↑": "आधीचे टॉपर्स लपवा ↑", "We are IITians": "आम्ही IITians", "From SK REOXY to": "SK REOXY पासून", "9 IITs": "९ IITs पर्यंत", "By the numbers": "आकड्यांमध्ये", "Proof,": "पुरावा,", "not promises": "फक्त आश्वासने नाहीत", "yrs": "वर्षे", "Saleem Sir's teaching experience": "सलीम सरांचा अध्यापन अनुभव", "JEE Advanced district toppers Saleem Sir has taught": "सलीम सरांनी शिकवलेले JEE Advanced जिल्हा टॉपर्स", "Students featured on this page": "या पानावरील विद्यार्थी", "Producing results since": "निकाल देत आहोत, वर्ष", "The founder": "संस्थापक", "Meet": "भेटा", "Saleem Sir": "सलीम सर", "Director · Physics": "संचालक · फिजिक्स", "Mr. Saleem Khan": "श्री. सलीम खान", "IIT Dhanbad alumnus": "IIT धनबादचे माजी विद्यार्थी", "Teaches Physics": "फिजिक्स शिकवतात", "years of experience": "वर्षांचा अनुभव", "A Mentor. A Leader. A Visionary.": "मार्गदर्शक. नेतृत्व. दूरदृष्टी.", "With 19 years of experience in the field of education, Mr. Saleem Khan has been dedicated to guiding students towards academic excellence and helping them develop confidence, discipline and a strong foundation for their future.": "शिक्षण क्षेत्रातील १९ वर्षांच्या अनुभवासह, श्री. सलीम खान विद्यार्थ्यांना शैक्षणिक यशाकडे नेण्यासाठी आणि त्यांच्यात आत्मविश्वास, शिस्त आणि भविष्यासाठी भक्कम पाया निर्माण करण्यासाठी समर्पित आहेत.", "His approach combines conceptual learning, regular practice, individual guidance and result-oriented academic planning. At REOXY, the focus is on building not only successful students, but also confident, disciplined and future-ready individuals.": "त्यांच्या पद्धतीत संकल्पनात्मक शिक्षण, नियमित सराव, वैयक्तिक मार्गदर्शन आणि निकालाभिमुख नियोजन यांचा समावेश आहे. REOXY मध्ये फक्त यशस्वी विद्यार्थी नव्हे, तर आत्मविश्वासू, शिस्तबद्ध आणि भविष्यासाठी तयार व्यक्ती घडवण्यावर भर आहे.", "IIT": "IIT", "Alumnus of IIT Dhanbad": "IIT धनबादचे माजी विद्यार्थी", "Years of teaching and academic leadership": "वर्षे अध्यापन आणि शैक्षणिक नेतृत्व", "JEE Advanced district toppers taught by him since 2011": "२०११ पासून त्यांनी शिकवलेले JEE Advanced जिल्हा टॉपर्स", "Producing IIT, NIT and medical selections since": "IIT, NIT आणि मेडिकल निवडी, वर्ष", "“Education is not just about achieving results; it is about developing the ability to achieve greater things in life.”": "“शिक्षण म्हणजे फक्त निकाल मिळवणे नव्हे; आयुष्यात मोठे काहीतरी साध्य करण्याची क्षमता विकसित करणे होय.”", "Read Saleem Sir's full profile →": "सलीम सरांचे संपूर्ण प्रोफाइल वाचा →", "Saleem Khan": "सलीम खान", "Founder, SK REOXY · Physics": "संस्थापक, SK REOXY · फिजिक्स", "[Draft note: Saleem Sir to approve the wording]": "[मसुदा: सलीम सरांची मंजुरी बाकी]", "Principles behind our academic approach": "आमच्या शैक्षणिक पद्धतीमागील तत्त्वे", "The REOXY": "REOXY ची", "Edge": "खासियत", "Strong academic foundation": "भक्कम शैक्षणिक पाया", "Build the fundamentals first, then move towards advanced applications and examination-level challenges.": "आधी मूलभूत संकल्पना पक्क्या करा, मग प्रगत उपयोग आणि परीक्षा-स्तरीय प्रश्नांकडे जा.", "A planned learning journey": "नियोजित अभ्यास प्रवास", "A systematic academic cycle of Learn → Practice → Revise → Test → Improve.": "शिका → सराव करा → उजळणी करा → चाचणी द्या → सुधारणा करा, असे पद्धतशीर चक्र.", "Learning beyond the classroom": "वर्गाबाहेरचे शिक्षण", "Encouraging students to understand, question, analyse and apply concepts independently.": "विद्यार्थ्यांना संकल्पना स्वतः समजून घेणे, प्रश्न विचारणे, विश्लेषण करणे आणि वापरणे यासाठी प्रोत्साहन.", "Continuous progress checks": "सतत प्रगती तपासणी", "Regular assessments to track preparation, identify gaps and measure academic progress.": "तयारी तपासण्यासाठी, कमतरता शोधण्यासाठी आणि प्रगती मोजण्यासाठी नियमित चाचण्या.", "Personal mentorship": "वैयक्तिक मार्गदर्शन", "Individual attention and academic guidance to help students understand their strengths and work on their improvement areas.": "विद्यार्थ्यांना त्यांची बलस्थाने ओळखण्यासाठी आणि कमकुवत बाजूंवर काम करण्यासाठी वैयक्तिक लक्ष आणि मार्गदर्शन.", "Smart doubt support": "शंका-निरसनाची सोय", "Accessible faculty support and dedicated doubt-solving, so students don't carry unresolved concepts forward.": "शिक्षकांची सहज मदत आणि खास शंका-निरसन, जेणेकरून कोणतीही संकल्पना अर्धवट राहत नाही.", "Revision that builds retention": "लक्षात राहील अशी उजळणी", "Planned revision at regular intervals so important concepts stay fresh throughout the preparation.": "ठराविक अंतराने नियोजित उजळणी, जेणेकरून महत्त्वाच्या संकल्पना संपूर्ण तयारीत ताज्या राहतात.", "Examination readiness": "परीक्षेची तयारी", "Practice built around accuracy, speed, time management and the question-selection skills competitive exams demand.": "अचूकता, वेग, वेळेचे नियोजन आणि प्रश्न निवड, स्पर्धा परीक्षांना लागणाऱ्या या कौशल्यांवर आधारित सराव.", "Discipline creates consistency": "शिस्तीतून सातत्य", "A focused environment that encourages punctuality, regular study, practice and responsible learning habits.": "वक्तशीरपणा, नियमित अभ्यास, सराव आणि जबाबदार सवयींना प्रोत्साहन देणारे एकाग्र वातावरण.", "A culture of growth": "प्रगतीची संस्कृती", "We aim to develop students who are confident, disciplined, independent and prepared for the challenges ahead.": "आत्मविश्वासू, शिस्तबद्ध, स्वावलंबी आणि पुढील आव्हानांसाठी तयार विद्यार्थी घडवणे हे आमचे ध्येय आहे.", "Programmes": "कोर्सेस", "Choose your": "निवडा तुमचा", "path": "मार्ग", "Main + Advanced. Complete PCM for Class XI, XII and droppers, from basics to Advanced-level problem solving.": "Main + Advanced. XI, XII आणि रिपीटर्ससाठी संपूर्ण PCM, मूलभूत संकल्पनांपासून Advanced-स्तरीय प्रश्नांपर्यंत.", "Complete PCB with NCERT-first concept building, chapter tests and full-length mocks.": "NCERT-आधारित संकल्पना, धडानिहाय चाचण्या आणि पूर्ण मॉक टेस्टसह संपूर्ण PCB.", "PCM / PCB on the CET pattern, built for speed and accuracy.": "CET पॅटर्ननुसार PCM / PCB, वेग आणि अचूकतेसाठी.", "Covered alongside JEE preparation, with timed practice for the BITSAT format.": "JEE तयारीसोबतच, BITSAT पॅटर्नचा वेळेत सराव.", "Board-pattern answer writing and revision, running alongside entrance preparation.": "प्रवेश परीक्षेच्या तयारीसोबत बोर्ड पॅटर्ननुसार उत्तरलेखन आणि उजळणी.", "Fees & batches": "फी आणि बॅचेस", "[Fees, batch start dates and timings: to be added]": "[फी, बॅच सुरू होण्याच्या तारखा आणि वेळा: लवकरच]", "From SK REOXY to the": "SK REOXY पासून", "IITs": "IITs पर्यंत", ". Dream. Discipline.": ". स्वप्न. शिस्त.", "Distinction.": "यश.", "Every name is": "प्रत्येक नाव म्हणजे", "a story": "एक कहाणी", "SK REOXY students from 2010 to 2026, with Saleem Sir as founder and Physics teacher.": "२०१० ते २०२६ पर्यंतचे SK REOXY विद्यार्थी. संस्थापक आणि फिजिक्स शिक्षक: सलीम सर.", "All": "सर्व", "NIT & others": "NIT आणि इतर", "Medical": "मेडिकल", "Engineering": "इंजिनिअरिंग", "Moments of achievement": "यशाचे क्षण", "Proud moments for": "अभिमानाचे क्षण,", "Felicitated at the Reliance Foundation Scholarship Ceremony for outstanding academic excellence in JEE Main, JEE Advanced and the 12th Boards.": "JEE Main, JEE Advanced आणि १२वी बोर्डातील उत्कृष्ट यशासाठी रिलायन्स फाउंडेशन शिष्यवृत्ती समारंभात सत्कार.", "Awarded by Padma Shri Dr. J. M. Vyas for her contribution as a scientific expert in the investigation of the Air India crash case in Ahmedabad.": "अहमदाबाद एअर इंडिया अपघात तपासात वैज्ञानिक तज्ज्ञ म्हणून योगदानासाठी पद्मश्री डॉ. जे. एम. व्यास यांच्या हस्ते सन्मान.", "Celebrating collective excellence": "सामूहिक यशाचा उत्सव", "REOXY toppers honoured and celebrated on stage for their brilliant performance and dedication.": "उत्कृष्ट कामगिरी आणि मेहनतीसाठी REOXY टॉपर्सचा मंचावर सत्कार.", "Life at REOXY": "REOXY मधील जीवन", "Celebrating creativity": "सर्जनशीलता", "& talent": "आणि कलागुणांचा उत्सव", "Sit in a class taught by Saleem Sir": "सलीम सरांच्या वर्गात बसा", "Free, no obligation": "मोफत, कोणतेही बंधन नाही", "Meet Saleem Sir and see the classrooms": "सलीम सरांना भेटा आणि वर्ग पहा", "Guidance for JEE, NEET, MHT-CET and Boards": "JEE, NEET, MHT-CET आणि बोर्डासाठी मार्गदर्शन", "Student name": "विद्यार्थ्याचे नाव", "Mobile number": "मोबाइल नंबर", "Target exam": "लक्ष्य परीक्षा", "Current class": "सध्याचा वर्ग", "Select class": "वर्ग निवडा", "I would like": "मला हवे आहे", "A free demo class": "मोफत डेमो क्लास", "A counselling call": "समुपदेशन कॉल", "Both": "दोन्ही", "Parent's name (optional)": "पालकाचे नाव (ऐच्छिक)", "Best time to call": "कॉलसाठी योग्य वेळ", "Any time": "कधीही", "Morning": "सकाळ", "Afternoon": "दुपार", "Evening": "संध्याकाळ", "Book my free demo →": "माझा मोफत डेमो बुक करा →", "Opens WhatsApp with your details filled in.": "तुमची माहिती भरून WhatsApp उघडेल.", "Campus · Tukum": "कॅम्पस · तुकूम", "Where focus": "जिथे एकाग्रता", "lives": "नांदते", "Dedicated & distraction-free study space for focussed learning": "एकाग्र अभ्यासासाठी शांत, खास अभ्यासिका", "Modern campus with advanced safety measures": "आधुनिक सुरक्षा व्यवस्थेसह आधुनिक कॅम्पस", "Before you decide": "निर्णय घेण्यापूर्वी", "Questions parents": "पालकांचे नेहमीचे", "ask": "प्रश्न", "Who runs SK REOXY?": "SK REOXY कोण चालवतात?", "SK REOXY is Saleem Sir's academy. Mr. Saleem Khan (IIT Dhanbad, 19 years) is the founder and teaches Physics himself. Classes run only at GK Complex, 1st Floor, Above Canara Bank, Tukum, Chandrapur.": "SK REOXY ही सलीम सरांची अकॅडमी आहे. श्री. सलीम खान (IIT धनबाद, १९ वर्षे) संस्थापक असून स्वतः फिजिक्स शिकवतात. क्लासेस फक्त GK कॉम्प्लेक्स, पहिला मजला, कॅनरा बँकेच्या वर, तुकूम, चंद्रपूर येथे होतात.", "Which exams does SK REOXY prepare students for?": "SK REOXY कोणत्या परीक्षांची तयारी करून घेते?", "IIT-JEE (Main + Advanced), NEET (UG), MHT-CET, BITSAT and XI–XII Boards.": "IIT-JEE (Main + Advanced), NEET (UG), MHT-CET, BITSAT आणि XI–XII बोर्ड.", "What are SK REOXY's recent results?": "SK REOXY चे अलीकडचे निकाल काय आहेत?", "Yash Tomar was Chandrapur's 1st district topper in JEE Advanced 2026 (IIT Roorkee). David Gawande scored 99.9135 %ile in MHT-CET 2026 (IIT Varanasi). Our students study at 9 IITs.": "यश तोमर JEE Advanced २०२६ मध्ये चंद्रपूर जिल्ह्यात प्रथम (IIT रुडकी). डेव्हिड गावंडे यांना MHT-CET २०२६ मध्ये 99.9135 पर्सेंटाइल (IIT वाराणसी). आमचे विद्यार्थी ९ IITs मध्ये शिकतात.", "Where is the institute?": "संस्था कुठे आहे?", "1st Floor, Above Canara Bank (Tukum Branch), Beside Dr. Barapatre, GK Complex, Near S.T. Workshop Chowk, Tukum, Chandrapur.": "पहिला मजला, कॅनरा बँकेच्या वर (तुकूम शाखा), डॉ. बारापात्रे यांच्या शेजारी, GK कॉम्प्लेक्स, एस.टी. वर्कशॉप चौकाजवळ, तुकूम, चंद्रपूर.", "What are the fees and batch timings?": "फी आणि बॅचच्या वेळा काय आहेत?", "[Fees and batch timings to be added.] Call +91 70209 37427 or book a free counselling session for current details.": "[फी आणि वेळा लवकरच.] सध्याच्या माहितीसाठी +91 70209 37427 वर कॉल करा किंवा मोफत समुपदेशन बुक करा.", "How do I enrol?": "प्रवेश कसा घ्यायचा?", "Fill in the call-back form, WhatsApp or call +91 70209 37427, or call +91 88309 90941. You can also visit the institute and meet Saleem Sir.": "कॉल-बॅक फॉर्म भरा, +91 70209 37427 वर WhatsApp किंवा कॉल करा, किंवा +91 88309 90941 वर कॉल करा. तुम्ही संस्थेत येऊन सलीम सरांनाही भेटू शकता.", "Your turn": "आता तुमची", "next": "वेळ", "Book free": "मोफत", "counselling": "समुपदेशन", "Call us": "कॉल करा", "Call now": "आता कॉल करा", "Visit us": "भेट द्या", "Directions": "दिशा", "Open map": "नकाशा", "A few steps from S.T. Workshop Chowk, Tukum.": "एस.टी. वर्कशॉप चौकापासून काही पावलांवर.", "© 2026 SK REOXY by Saleem Sir · GK Complex, Tukum, Chandrapur": "© २०२६ सलीम सरांची SK REOXY · GK कॉम्प्लेक्स, तुकूम, चंद्रपूर", "IIT-JEE · NEET · MHT-CET · BITSAT · XI–XII Boards": "IIT-JEE · NEET · MHT-CET · BITSAT · XI–XII बोर्ड", "Free demo": "मोफत डेमो", "Call": "कॉल", "Book free demo →": "डेमो बुक करा →", "Maybe later": "नंतर पाहू", "Taught Physics by Saleem Sir at SK REOXY.": "SK REOXY मध्ये सलीम सरांकडून फिजिक्स शिकले.", "Join the next batch on WhatsApp →": "पुढील बॅचसाठी WhatsApp करा →", "Send to Saleem Sir on WhatsApp →": "सलीम सरांना WhatsApp वर पाठवा →", "Start again": "पुन्हा सुरू करा", "Your match": "तुमच्यासाठी योग्य", "Not sure yet": "अजून ठरवले नाही", "Which exam is the goal?": "लक्ष्य कोणती परीक्षा आहे?", "Which class is the student in?": "विद्यार्थी सध्या कोणत्या वर्गात आहे?", "Early start: foundation guidance": "लवकर सुरुवात: फाउंडेशन मार्गदर्शन", "Talk to Saleem Sir about building Physics, Chemistry and Maths/Biology basics before Class 11, so JEE or NEET feels easy later.": "इयत्ता ११ पूर्वीच फिजिक्स, केमिस्ट्री आणि गणित/बायोलॉजीचा पाया पक्का करण्यासाठी सलीम सरांशी बोला, म्हणजे पुढे JEE किंवा NEET सोपी वाटेल.", "Class 9": "इयत्ता ९", "Class 10": "इयत्ता १०", "Class 11": "इयत्ता ११", "Class 12": "इयत्ता १२", "12th passed / Repeater": "१२वी पास / रिपीटर", "In 30 seconds": "३० सेकंदात", "Find your": "तुमची", "batch": "बॅच शोधा", "Admissions open": "प्रवेश सुरू", "Book a free": "मोफत", "demo class": "डेमो क्लास बुक करा", "New batches from 2027": "नवीन बॅच २०२७ पासून", "Physics taught by Saleem Sir himself": "स्वतः सलीम सर फिजिक्स शिकवतात", "District toppers since 2011": "२०११ पासून जिल्हा टॉपर्स", "Medical (all years)": "मेडिकल (सर्व वर्षे)", "MHT-CET (all years)": "MHT-CET (सर्व वर्षे)", "12th Boards": "१२वी बोर्ड", "12th Board": "१२वी बोर्ड", "Toppers aren't born on result day. They're built here, one concept, one test, one doubt at a time.": "टॉपर्स निकालाच्या दिवशी जन्माला येत नाहीत. ते इथे घडतात, एक संकल्पना, एक चाचणी, एक शंका, एका वेळी.", "Look for the SK REOXY board above Canara Bank": "कॅनरा बँकेच्या वर SK REOXY चा बोर्ड पहा", "Classes run only at GK Complex, Tukum. When you visit, ask to meet Saleem Sir.": "आमचे क्लासेस फक्त GK कॉम्प्लेक्स, तुकूम येथे होतात. भेट देताना सलीम सरांना भेटायचे आहे असे सांगा.", "Search a student, college or year (e.g. Roorkee, 2019)": "विद्यार्थी, कॉलेज किंवा वर्ष शोधा (उदा. Roorkee, 2019)", "Step 1 / 2": "पायरी १ / २", "Step 2 / 2": "पायरी २ / २"};
+const MR_RULES = [["^(\\d+) students? · ", "\\1 विद्यार्थी · "], ["1st District Topper", "जिल्ह्यात प्रथम"], ["1st District", "जिल्ह्यात प्रथम"], ["2nd District", "जिल्ह्यात द्वितीय"], ["District Topper", "जिल्हा टॉपर"], ["Top result", "सर्वोत्तम निकाल"], ["12th State Board", "१२वी राज्य मंडळ"], ["12th CBSE", "१२वी CBSE"], ["State \\(12th\\)", "राज्य मंडळ (१२वी)"], ["CBSE \\(12th\\)", "CBSE (१२वी)"], ["State Board", "राज्य मंडळ"], ["Medical \\(all years\\)", "मेडिकल (सर्व वर्षे)"], ["MHT-CET \\(all years\\)", "MHT-CET (सर्व वर्षे)"], ["12th Boards?", "१२वी बोर्ड"], ["GEN-EWS rank", "GEN-EWS रँक"], ["CRL rank", "CRL रँक"], ["JEE Main %ile", "JEE Main पर्सेंटाइल"], ["MHT-CET %ile", "MHT-CET पर्सेंटाइल"], ["%ile", " पर्सेंटाइल"], ["UPSC ranker", "UPSC रँकर"], ["Taught by Saleem Sir", "सलीम सरांचे विद्यार्थी"]].map(r => [new RegExp(r[0], "g"), r[1]]);
+const TR_DONE = new Map();
+const TR_SKIP = "script,style,[data-mr],#statement,.split-letters,textarea";
+function trText(t) {
+  if (MR[t] !== undefined) return MR[t];
+  let x = t; for (const [re, r] of MR_RULES) x = x.replace(re, r);
+  return x !== t ? x : null;
+}
+function trAll(root) {
+  if (!root) return;
+  if (LANG !== "mr") { TR_DONE.forEach((orig, n) => { n.nodeValue = orig; }); TR_DONE.clear(); return; }
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
+  nodes.forEach(n => {
+    if (TR_DONE.has(n)) return;
+    const pe = n.parentElement; if (!pe || pe.closest(TR_SKIP)) return;
+    const raw = n.nodeValue, t = raw.replace(/\s+/g, " ").trim();
+    if (!t || !/[A-Za-z]/.test(t)) return;
+    const out = trText(t); if (out == null) return;
+    TR_DONE.set(n, raw);
+    n.nodeValue = raw.match(/^\s*/)[0] + out + raw.match(/\s*$/)[0];
+  });
+}
+const ST_EN = "Toppers aren't born on result day. They're built here, one concept, one test, one doubt at a time.";
+function trStatement() {
+  const el = document.getElementById("statement"); if (!el) return;
+  const want = LANG === "mr" ? "mr" : "en";
+  if ((el.dataset.lang || "en") === want) return;
+  el.dataset.lang = want;
+  const txt = want === "mr" ? MR[ST_EN] : ST_EN;
+  el.innerHTML = txt.split(" ").map(w => `<span class="w" style="opacity:1">${w}</span>`).join("");
+}
+new MutationObserver(ms => { if (LANG !== "mr") return; ms.forEach(m => m.addedNodes.forEach(nd => { if (nd.nodeType === 1) trAll(nd); else if (nd.nodeType === 3 && nd.parentElement) trAll(nd.parentElement); })); })
+  .observe(document.body, { childList: true, subtree: true });
 document.getElementById("langTg").addEventListener("click", () => { LANG = LANG === "mr" ? "en" : "mr"; try { localStorage.setItem("reoxy-lang", LANG); } catch (e) {} applyLang(); });
 
 /* ---- v5: Find your batch ---- */
@@ -2922,7 +3053,7 @@ const p5=[];[2025,2024,2023,2022,2021].forEach(y=>{
  if(D[y])p5.push({...D[y][0],yr:y,lab:"District Topper · "+D[y][0].exam});
  else if(RESULTS[String(y)]){const r=RESULTS[String(y)][0];p5.push({name:r[0],col:r[1],exam:r[2],ph:r[4],yr:y,lab:"Top result · "+r[2],med:r[3]});}});
 const toObj=t=>({n:t.name,x:t.lab||((t.yr)+" District Topper · "+t.exam),c:t.col,ph:t.ph,k:t.chips||[],cls:(t.med||isMed(t))?"med":""});
-document.getElementById("p5").innerHTML=p5.map((t,i)=>`<div class="p5c ${(t.med||isMed(t))?"med":""}" data-i="${i}" style="transition-delay:${i*.1}s"><div class="ph"><span class="yr">${t.yr}</span>${t.ph?`<img loading="lazy" src="img/${t.ph}.jpg" alt="${t.name}">`:""}</div><div class="bd"><i>${t.lab}</i><b>${t.name}</b><small>${t.col}</small></div></div>`).join("");
+document.getElementById("p5").innerHTML=p5.map((t,i)=>`<div class="p5c ${(t.med||isMed(t))?"med":""}" data-i="${i}" style="transition-delay:${i*.1}s"><div class="ph"><span class="bigyr" aria-hidden="true">’${String(t.yr).slice(2)}</span><span class="ring" aria-hidden="true"></span>${t.ph?`<img loading="lazy" src="img/${t.ph}.jpg" alt="${t.name}">`:""}<span class="yr">${t.yr}</span></div><div class="bd"><i>${t.lab}</i><b>${t.name}</b><small>${t.col}</small></div></div>`).join("");
 document.querySelectorAll(".p5c").forEach(c=>c.addEventListener("click",()=>open(toObj(p5[+c.dataset.i]))));
 // hall of toppers
 const all=DISTRICT.flatMap(y=>y.list.map(t=>({...t,yr:y.yr})));
@@ -2939,6 +3070,20 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  e.target.querySelectorAll("[data-count]").forEach(b=>{const n=+b.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(t0);});
  io.unobserve(e.target);}),{threshold:.2});
 document.querySelectorAll(".ch,.p5c").forEach(el=>io.observe(el));
+})();
+
+/* ---- v7: admission popup ---- */
+(function(){
+  const m=document.getElementById("adm"); if(!m) return;
+  let shown=false;
+  try{ if(sessionStorage.getItem("adm-seen")) shown=true; }catch(e){}
+  function openAdm(){ if(shown) return; shown=true; try{sessionStorage.setItem("adm-seen","1")}catch(e){}
+    m.hidden=false; document.body.classList.add("adm-open"); requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on"))); }
+  function closeAdm(){ m.classList.remove("on"); document.body.classList.remove("adm-open"); setTimeout(()=>{m.hidden=true},450); }
+  m.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeAdm));
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !m.hidden) closeAdm(); });
+  setTimeout(openAdm,8000);
+  window.addEventListener("scroll",function onS(){ if(scrollY>innerHeight*1.4){ openAdm(); removeEventListener("scroll",onS);} },{passive:true});
 })();
 </script>
 </body>
